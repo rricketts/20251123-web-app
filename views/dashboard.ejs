@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Google Search Console Tracker</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Google Search Console Tracker</h1>
+      <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>Your Websites</h2>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="error"><%= error %></div>
+    <% } %>
+
+    <% if (sites && sites.length > 0) { %>
+      <div class="card">
+        <ul class="site-list">
+          <% sites.forEach(site => { %>
+            <li class="site-item">
+              <div>
+                <a href="/site/<%= encodeURIComponent(site.siteUrl) %>" class="site-url">
+                  <%= site.siteUrl %>
+                </a>
+                <div style="font-size: 12px; color: #5f6368; margin-top: 4px;">
+                  Permission: <%= site.permissionLevel %>
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <a href="/site/<%= encodeURIComponent(site.siteUrl) %>" class="btn" style="padding: 8px 16px; font-size: 13px;">
+                  View Data
+                </a>
+                <a href="/history/<%= encodeURIComponent(site.siteUrl) %>" class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;">
+                  History
+                </a>
+              </div>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } else { %>
+      <div class="card empty-state">
+        <h3>No websites found</h3>
+        <p>Make sure you have sites added to your Google Search Console account.</p>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Search Console Tracker</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Google Search Console Tracker</h1>
+      <% if (authenticated) { %>
+        <div class="nav-links">
+          <a href="/dashboard">Dashboard</a>
+          <a href="/logout">Logout</a>
+        </div>
+      <% } %>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <h2>Track Your Search Console Data</h2>
+      <p>Connect your Google Search Console account to view and track your website's search performance over time.</p>
+
+      <% if (!authenticated) { %>
+        <a href="/auth" class="btn">Connect with Google</a>
+      <% } else { %>
+        <a href="/dashboard" class="btn">Go to Dashboard</a>
+      <% } %>
+    </div>
+
+    <div class="card" style="margin-top: 40px;">
+      <h2>Features</h2>
+      <ul style="list-style: none; padding: 0;">
+        <li style="padding: 12px 0; border-bottom: 1px solid #e8eaed;">
+          📊 View search performance metrics (clicks, impressions, CTR, position)
+        </li>
+        <li style="padding: 12px 0; border-bottom: 1px solid #e8eaed;">
+          🔍 Track top performing queries
+        </li>
+        <li style="padding: 12px 0; border-bottom: 1px solid #e8eaed;">
+          💾 Store historical data for trend analysis
+        </li>
+        <li style="padding: 12px 0;">
+          📈 Monitor multiple websites from one dashboard
+        </li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

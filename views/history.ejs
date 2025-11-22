@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History - <%= siteUrl %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Google Search Console Tracker</h1>
+      <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div style="margin-bottom: 20px;">
+      <a href="/site/<%= encodeURIComponent(siteUrl) %>" style="color: #1a73e8; text-decoration: none; font-size: 14px;">
+        ← Back to Site Details
+      </a>
+    </div>
+
+    <h2>Historical Data - <%= siteUrl %></h2>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="error"><%= error %></div>
+    <% } %>
+
+    <% if (history && history.length > 0) { %>
+      <div class="card">
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Query</th>
+                <th>Clicks</th>
+                <th>Impressions</th>
+                <th>CTR</th>
+                <th>Position</th>
+                <th>Recorded At</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% history.forEach(row => { %>
+                <tr>
+                  <td><%= row.date %></td>
+                  <td><%= row.query || 'N/A' %></td>
+                  <td><%= row.clicks %></td>
+                  <td><%= row.impressions %></td>
+                  <td><%= (row.ctr * 100).toFixed(2) %>%</td>
+                  <td><%= row.position.toFixed(1) %></td>
+                  <td><%= new Date(row.created_at).toLocaleString() %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top: 16px; text-align: center; color: #5f6368;">
+          Showing <%= history.length %> records
+        </div>
+      </div>
+    <% } else { %>
+      <div class="card empty-state">
+        <h3>No historical data</h3>
+        <p>No data has been recorded yet. Visit the site details page to fetch and store data.</p>
+        <div style="margin-top: 20px;">
+          <a href="/site/<%= encodeURIComponent(siteUrl) %>" class="btn">Fetch Data</a>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>

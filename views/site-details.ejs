@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= siteUrl %> - Google Search Console Tracker</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Google Search Console Tracker</h1>
+      <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div style="margin-bottom: 20px;">
+      <a href="/dashboard" style="color: #1a73e8; text-decoration: none; font-size: 14px;">
+        ← Back to Dashboard
+      </a>
+    </div>
+
+    <h2><%= siteUrl %></h2>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="error"><%= error %></div>
+    <% } %>
+
+    <% if (startDate && endDate) { %>
+      <div class="date-range">
+        Data from <%= startDate %> to <%= endDate %>
+      </div>
+    <% } %>
+
+    <% if (data && data.length > 0) { %>
+      <%
+        let totalClicks = 0;
+        let totalImpressions = 0;
+        let avgCtr = 0;
+        let avgPosition = 0;
+
+        data.forEach(row => {
+          totalClicks += row.clicks || 0;
+          totalImpressions += row.impressions || 0;
+          avgCtr += row.ctr || 0;
+          avgPosition += row.position || 0;
+        });
+
+        avgCtr = (avgCtr / data.length) * 100;
+        avgPosition = avgPosition / data.length;
+      %>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Clicks</div>
+          <div class="stat-value"><%= totalClicks.toLocaleString() %></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Impressions</div>
+          <div class="stat-value"><%= totalImpressions.toLocaleString() %></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Average CTR</div>
+          <div class="stat-value"><%= avgCtr.toFixed(2) %>%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Average Position</div>
+          <div class="stat-value"><%= avgPosition.toFixed(1) %></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Search Queries</h2>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Query</th>
+                <th>Clicks</th>
+                <th>Impressions</th>
+                <th>CTR</th>
+                <th>Position</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% data.slice(0, 100).forEach(row => {
+                const keys = row.keys || [];
+                const date = keys[0] || 'N/A';
+                const query = keys[1] || 'N/A';
+              %>
+                <tr>
+                  <td><%= date %></td>
+                  <td><%= query %></td>
+                  <td><%= row.clicks || 0 %></td>
+                  <td><%= row.impressions || 0 %></td>
+                  <td><%= ((row.ctr || 0) * 100).toFixed(2) %>%</td>
+                  <td><%= (row.position || 0).toFixed(1) %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+
+        <% if (data.length > 100) { %>
+          <div style="margin-top: 16px; text-align: center; color: #5f6368;">
+            Showing 100 of <%= data.length %> results
+          </div>
+        <% } %>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a href="/history/<%= encodeURIComponent(siteUrl) %>" class="btn btn-secondary">
+          View Historical Data
+        </a>
+      </div>
+    <% } else { %>
+      <div class="card empty-state">
+        <h3>No data available</h3>
+        <p>No search data found for the selected date range.</p>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>
